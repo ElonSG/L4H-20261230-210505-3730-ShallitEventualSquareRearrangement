@@ -37,3 +37,5 @@ The Lean file states the precise two-dimensional consequence SubspaceRatios as a
 Replay from this topic with `sh docs/research/shallit-linear-window/replay.sh /absolute/path/to/lean/environment`. The environment needs the recorded dependencies installed. The script checks the target and environment digests before compiling in an empty temporary directory.
 
 The prior proof in `Position.lean` is reproduced under the [topic repository’s Apache-2.0 license](../../../LICENSE). The original explanations are provided under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The new Lean extension and replay script may be used under Apache-2.0 or CC BY 4.0.
+
+The [two-position supplement](SeparatedSwap.md) uses Corvaja–Zannier’s result on dominant S-unit terms to rule out any single swap of two decimal positions for large exponents. The replay also checks the valuation argument and its conditional Lean consequence.
