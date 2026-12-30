@@ -27,3 +27,4 @@ LEAN_PATH="$build_dir${LEAN_PATH:+:$LEAN_PATH}" lean_check \
   -o "$build_dir/WindowSubspace.olean" "$package_dir/WindowSubspace.lean"
 lean_check -o "$build_dir/SwapRelations.olean" "$package_dir/SwapRelations.lean"
 LEAN_PATH="$build_dir${LEAN_PATH:+:$LEAN_PATH}" lean_check "$package_dir/SeparatedSwap.lean"
+lean_check "$package_dir/SparseChanges.lean"

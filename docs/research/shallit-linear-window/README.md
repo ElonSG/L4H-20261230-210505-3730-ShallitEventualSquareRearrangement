@@ -39,3 +39,5 @@ Replay from this topic with `sh docs/research/shallit-linear-window/replay.sh /a
 The prior proof in `Position.lean` is reproduced under the [topic repository’s Apache-2.0 license](../../../LICENSE). The original explanations are provided under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The new Lean extension and replay script may be used under Apache-2.0 or CC BY 4.0.
 
 The [two-position supplement](SeparatedSwap.md) uses Corvaja–Zannier’s result on dominant S-unit terms to rule out any single swap of two decimal positions for large exponents. The replay also checks the valuation argument and its conditional Lean consequence.
+
+The [bounded-change supplement](SparseChanges.md) constrains the highest changed position and the gap between the two lowest changed positions for any witnesses using a bounded number of changed digits. Its companion Lean file checks the valuation identities and finite relation bounds.
