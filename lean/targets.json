@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261230-210505-3730-ShallitEventualSquareRearrangement",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "19c8a67e23d4021a739515a7c7511e5fd5e9246c154bc84b9dd64fcf5c7a6bbf",
+      "source": {
+        "revision": "2f00b7784d5e670fc99f0a36acc5ea95a6f659ee",
+        "path": "README.md",
+        "sha256": "bf6299cc8d78efb99925e9d58921e6b4f8cd2c2ebe26bf38f68decf51b3cd4c2",
+        "authors": [
+          "Jeffrey Shallit"
+        ],
+        "locator": "Jeffrey Shallit, OEIS A337252, revision forty nine, lines five through seven, membership condition and the second comment on sufficiently large even exponents.",
+        "prior_credit": "Jeffrey Shallit asked this in the second revision of the sequence. N. J. A. Sloane later listed the exceptional indices for powers of four in a separate entry."
+      },
+      "reading": {
+        "en": {
+          "statement": "Call a nonnegative integer $n$ admissible if the decimal digits of $2^n$ can be rearranged to give $t^2$ for a positive integer $t$ that is not a power of two. Use every digit with its original multiplicity. No leading zero is allowed.\n\nIs there a nonnegative integer $N$ such that every even integer $n\\ge N$ is admissible?",
+          "title": "Can every sufficiently large power of four be rearranged into a square whose root is not a power of two?",
+          "value": "The question asks for a single threshold valid for every later even exponent. The list of exceptional powers of four would then be finite."
+        },
+        "zh": {
+          "statement": "若能将 $2^n$ 的十进制数位重排成 $t^2$，其中 $t$ 是正整数且不是二的幂，就称非负整数 $n$ 合格。每种数字的出现次数保持不变，不允许前导零。\n\n是否存在非负整数 $N$，使每个满足 $n\\ge N$ 的偶数 $n$ 都合格？",
+          "title": "每个充分大的四的幂能否重排成平方数，且正平方根不是二的幂",
+          "value": "问题要求一个对后面所有偶数指数都有效的起点。若这样的起点存在，四的幂的例外指数就只有有限多个。"
+        }
+      }
+    }
+  }
 }
