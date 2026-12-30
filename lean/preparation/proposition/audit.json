@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At exponent zero the input is 1, and at exponent eight the input is 256.",
+      "clause": "base",
+      "conclusion": "The left digit list in the proposition directly encodes the source integer.",
+      "definitions": "The left digit list is taken from exactly 2 raised to n, in base ten.",
+      "dependencies": "Nat.digits at base ten is the canonical digit decomposition for the numeral.",
+      "hypotheses": "The fixed base of the power is two and the fixed digit radix is ten.",
+      "nonvacuity": "Every natural exponent yields a positive integer and a defined nonempty list.",
+      "quantifiers": "The exponent n ranges over natural numbers in each of the three targets.",
+      "scope_and_credit": "Line 5 of Shallit’s entry fixes both the power family and decimal convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At exponent eight the eligible root 25 gives the square 625. Zero is excluded.",
+      "clause": "root",
+      "conclusion": "An admitted n supplies one t satisfying all root and digit conditions together.",
+      "definitions": "The quantified t is the positive integer square root of the rearrangement.",
+      "dependencies": "Squares of integers have the same values as squares of their nonnegative magnitudes.",
+      "hypotheses": "The positive-root conjunct rules out zero before the digit comparison.",
+      "nonvacuity": "The explicit root 25 at exponent 8 satisfies the positivity condition.",
+      "quantifiers": "An existential natural t is inside the admission predicate for each n.",
+      "scope_and_credit": "Line 5 concerns the root of the rearranged decimal square in the definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial square at exponent zero has root one, the zeroth power of two.",
+      "clause": "nonpower",
+      "conclusion": "For an even exponent the comparison excludes the original square root, which is two raised to half the exponent. All other powers of two are excluded as well.",
+      "definitions": "The negated existential excludes exactly the powers of two, including exponent zero.",
+      "dependencies": "A positive square is a power of two exactly when its positive root is a power of two.",
+      "hypotheses": "The positive-root restriction remains separate from the power-of-two exclusion.",
+      "nonvacuity": "The root 25 lies between 16 and 32 and satisfies the exclusion.",
+      "quantifiers": "Each proposed root t is tested against all natural exponents j.",
+      "scope_and_credit": "Line 5 in the fixed edition explicitly applies the exclusion to t.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For exponent eight and root 25 the power and square are 256 and 625 respectively.",
+      "clause": "square",
+      "conclusion": "An admitted witness supplies a decimal square of the entire rearranged integer.",
+      "definitions": "The Lean exponent 2 on t yields multiplication of the root by itself.",
+      "dependencies": "Both sides use the same radix ten, with the ordinary natural-number power.",
+      "hypotheses": "The positive root is carried by the same existential that requires digit equality.",
+      "nonvacuity": "The right integer is positive and its canonical digits are defined for every eligible root.",
+      "quantifiers": "For each witness t the right digit list is computed from exactly its square.",
+      "scope_and_credit": "Line 5 requires a square; lines 10–11 provide its first source example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For exponent 22 and root 643 the lengths 7 and 6 differ, so the padded example fails this predicate.",
+      "clause": "digits",
+      "conclusion": "A permutation of canonical digits is equivalent to the required unpadded rearrangement.",
+      "definitions": "List.Perm compares lists up to reordering with multiplicities and length preserved.",
+      "dependencies": "Reversing both canonical expansions for Nat.digits does not affect permutation.",
+      "hypotheses": "Each list is Nat.digits of a positive integer, so neither list contains padding.",
+      "nonvacuity": "The digit lists for 256 and 625 match as multisets with no leading zero.",
+      "quantifiers": "The two digit lists are compared for the same n and existentially chosen t.",
+      "scope_and_credit": "Line 5 supplies the unpadded rule and line 8 separately labels the padded variant.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A cutoff at or below 24 fails because exponent 24 is a verified finite exception.",
+      "clause": "threshold",
+      "conclusion": "The proposition asks for uniform eventual admission across the even exponents.",
+      "definitions": "The lower bound on the exponent translates sufficiently large as an inclusive eventual threshold.",
+      "dependencies": "The question quantifies over an infinite tail; the printed data do not supply the cutoff.",
+      "hypotheses": "The tail condition is paired with evenness before requiring a valid digit witness.",
+      "nonvacuity": "For any proposed natural cutoff, twice that cutoff is an even member of the tail, so the tail cannot be empty.",
+      "quantifiers": "One natural N must work for all sufficiently large natural n, rather than depending on n.",
+      "scope_and_credit": "Line 7 and revision two state Shallit’s original eventuality question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An odd n beyond any proposed cutoff remains outside the quantified premise.",
+      "clause": "even",
+      "conclusion": "The target covers precisely the parity class that survives line 6.",
+      "definitions": "Divisibility of the exponent by two is equivalent to its being twice a natural number.",
+      "dependencies": "Raising two to twice an index gives four raised to that index, explaining the wording and the companion entry.",
+      "hypotheses": "Only qualifying even n at or beyond the cutoff demand a square witness.",
+      "nonvacuity": "Arbitrarily large even n exist, for example by doubling each natural number.",
+      "quantifiers": "Evenness is imposed on each n separately after the one global threshold.",
+      "scope_and_credit": "Line 7 expressly asks about even numbers under the original digit predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Admission at 150 is one positive instance; the next listed terms alone cannot settle the tail.",
+      "clause": "entry",
+      "conclusion": "The conclusion is sequence membership by definition across the whole infinite tail.",
+      "definitions": "Appearance in the conceptual sequence means satisfying the defining digit predicate.",
+      "dependencies": "A337261 describes the complementary powers-of-four predicate, with half the exponent.",
+      "hypotheses": "Neither padding nor the original power-of-two root can supply the required witness.",
+      "nonvacuity": "The stated predicate has genuine positive witnesses and excluded even inputs in the source data.",
+      "quantifiers": "Each sufficiently large even n needs its own existence witness under shallitSquare.",
+      "scope_and_credit": "Line 7 concerns actual admissibility from line 5, with attribution to Shallit’s second revision.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b7e87112a5c8e8d256ad97c87b3aa14d3f7b5975f7ba662f1951efa91edb89e3",
+  "repository": "lean4human/L4H-20261230-210505-3730-ShallitEventualSquareRearrangement",
+  "reviewer_operation": "site-review-WHlEhaCc5WmzfUtUjUblIQ1XD9sBbDqtImhEv4XJDpQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Lines 5–7 and the revision-two history. The proposed proposition is existence of an N followed by every n at least N for which 2 divides n. It requires the original admissibility predicate, including no padded zero and no power-of-two root. An even exponent is twice a natural number, so equivalently the corresponding powers of four must eventually all be admissible. A337261 has the complementary finite data under that substitution. Its conditional bound on a next exception does not establish finiteness. The exact frozen manuscript and Lean digests matched. Both language versions render and repeat the same target conditions.",
+  "source_digest": "bf6299cc8d78efb99925e9d58921e6b4f8cd2c2ebe26bf38f68decf51b3cd4c2",
+  "target_id": "proposition"
+}
