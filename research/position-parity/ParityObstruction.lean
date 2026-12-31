@@ -81,6 +81,32 @@ theorem odd_rotate_not_square (k t shift : ℕ)
     exact ⟨m - j - 1, by omega⟩
 
 #print axioms odd_rotate_not_square
+private theorem cast_reverse (l : List ℕ) :
+    ((Nat.ofDigits 10 l.reverse : ℕ) : ZMod 11) =
+      (-1 : ZMod 11) ^ (l.length + 1) * ((Nat.ofDigits 10 l : ℕ) : ZMod 11) := by
+  induction l with
+  | nil => simp [Nat.ofDigits]
+  | cons d l ih =>
+    rw [List.reverse_cons, Nat.ofDigits_append, Nat.ofDigits_singleton, Nat.ofDigits_cons]
+    simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat, List.length_reverse,
+      List.length_cons, ih, show (10 : ZMod 11) = -1 by decide]
+    rw [show l.length + 1 + 1 = l.length + 2 by omega, pow_add _ _ 2,
+      show (-1 : ZMod 11) ^ 2 = 1 by decide, mul_one, pow_succ (-1 : ZMod 11)]
+    ring
+
+/-- Reversing any even-length decimal expansion of a power of four cannot yield a square. -/
+theorem even_length_reverse_not_square (k t : ℕ)
+    (hlen : Even (Nat.digits 10 (4 ^ k)).length) :
+    Nat.ofDigits 10 (Nat.digits 10 (4 ^ k)).reverse ≠ t ^ 2 := by
+  intro ht
+  have heq := cast_reverse (Nat.digits 10 (4 ^ k))
+  have hh : Odd ((Nat.digits 10 (4 ^ k)).length + 1) := hlen.add_one
+  rw [ht, Nat.ofDigits_digits, Nat.cast_pow, Nat.cast_pow, Nat.cast_ofNat,
+    hh.neg_one_pow, neg_one_mul] at heq
+  exact no_neg_pow_four_square k t heq
+
+#print axioms even_length_reverse_not_square
+
 #print axioms no_square_from_parity_swap
 #print axioms odd_rotation_not_square
 
